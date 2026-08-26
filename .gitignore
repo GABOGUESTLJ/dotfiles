@@ -1,0 +1,17 @@
+# Archivos temporales y respaldos
+*~
+*.swp
+*.bak
+*.log
+
+# Secretos y credenciales (por seguridad)
+*.key
+*.pem
+id_rsa*
+id_ed25519*
+*token*
+*secret*
+
+# Cachés del sistema
+.cache/
+__pycache__/
