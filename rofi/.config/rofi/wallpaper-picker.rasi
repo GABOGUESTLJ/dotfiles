@@ -1,0 +1,70 @@
+* {
+    background-color: transparent;
+    text-color: transparent;
+    margin: 0px;
+    padding: 0px;
+}
+
+window {
+    location: south;
+    anchor: south;
+    y-offset: -30px;
+    width: 82%;
+    height: 190px;
+    background-color: #11111be6;
+    border-radius: 20px;
+    border: 2px;
+    border-color: #31324480;
+    padding: 16px;
+}
+
+mainbox {
+    background-color: transparent;
+    children: [ "listview" ];
+}
+
+listview {
+    background-color: transparent;
+    columns: 5;
+    lines: 1;
+    flow: horizontal;
+    fixed-columns: true;
+    fixed-height: true;
+    cycle: true;
+    spacing: 16px;
+}
+
+element {
+    background-color: #18182580;
+    border-radius: 14px;
+    border: 2px;
+    border-color: transparent;
+    orientation: vertical;
+    padding: 8px;
+    cursor: pointer;
+}
+
+element selected {
+    background-color: #cba6f733;
+    border: 2px;
+    border-color: #cba6f7;
+}
+
+element-icon {
+    size: 130px;
+    horizontal-align: 0.5;
+    vertical-align: 0.5;
+    background-color: transparent;
+}
+
+element-text {
+    enabled: false;
+}
+
+inputbar {
+    enabled: false;
+}
+
+message {
+    enabled: false;
+}

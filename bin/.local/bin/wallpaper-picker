@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 
+export PATH="$HOME/.local/bin:/usr/local/bin:/usr/bin:$PATH"
 WALLPAPERS_DIR="$HOME/Pictures/Wallpapers"
+THEME_FILE="$HOME/.config/rofi/wallpaper-picker.rasi"
 
-# Validar directorio
 if [ ! -d "$WALLPAPERS_DIR" ]; then
     echo "Error: El directorio $WALLPAPERS_DIR no existe."
     exit 1
@@ -17,19 +18,13 @@ for img in "$WALLPAPERS_DIR"/*.{jpg,png,jpeg,webp,JPG,PNG}; do
 done
 shopt -u nullglob
 
-# Mostrar galería visual interactiva
+# Invocar Rofi con el tema desacoplado
 selected=$(echo -en "$entries" | rofi -dmenu \
+    -no-config \
     -show-icons \
-    -p "Seleccionar wallpaper" \
-    -theme-str '
-        window { width: 75%; height: 65%; border-radius: 16px; padding: 20px; }
-        listview { columns: 4; lines: 2; spacing: 18px; cycle: true; }
-        element { orientation: vertical; padding: 12px; border-radius: 10px; }
-        element-icon { size: 140px; horizontal-align: 0.5; }
-        element-text { horizontal-align: 0.5; margin-top: 8px; }
-    ')
+    -theme "$THEME_FILE")
 
-# Si se seleccionó una imagen, aplicarla con tu script
+# Aplicar el fondo seleccionado
 if [ -n "$selected" ]; then
-    ~/.local/bin/set-wallpaper "$selected"
+    /home/gabo/.local/bin/set-wallpaper "$selected"
 fi
