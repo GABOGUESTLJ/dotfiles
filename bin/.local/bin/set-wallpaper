@@ -1,39 +1,55 @@
 #!/usr/bin/env bash
 
+export PATH="$HOME/.local/bin:/usr/local/bin:/usr/bin:$PATH"
 WALLPAPERS_DIR="$HOME/Pictures/Wallpapers"
 INPUT="$1"
 
-# 1. Modo aleatorio
+# 1. Modo aleatorio o archivo específico
 if [ "$INPUT" = "random" ]; then
-    WALLPAPER=$(find "$WALLPAPERS_DIR" -type f \( -iname "*.jpg" -o -iname "*.png" -o -iname "*.jpeg" -o -iname "*.webp" \) | shuf -n 1)
-
-# 2. Archivo específico en la carpeta Wallpapers
+    WALLPAPER=$(find "$WALLPAPERS_DIR" -maxdepth 1 -type f \( -iname "*.jpg" -o -iname "*.png" -o -iname "*.jpeg" -o -iname "*.webp" \) | shuf -n 1)
 elif [ -f "$WALLPAPERS_DIR/$INPUT" ]; then
     WALLPAPER="$WALLPAPERS_DIR/$INPUT"
-
-# 3. Ruta directa
 elif [ -f "$INPUT" ]; then
     WALLPAPER="$(realpath "$INPUT")"
 else
-    echo "Error: No se encontró la imagen '$INPUT'"
+    echo "Error: No se encontró '$INPUT'"
     exit 1
 fi
 
+[ -z "$WALLPAPER" ] && exit 1
 echo "Aplicando: $WALLPAPER"
 
-# 1. Actualizar Noctalia
+# 2. Cambiar fondo en Noctalia
 noctalia msg wallpaper-set "$WALLPAPER"
 noctalia msg color-scheme-set wallpaper
 
-# 2. Extraer el color dominante sin prompts interactivos
+# 3. Extraer color de acento
 ACCENT_COLOR=$(magick "$WALLPAPER" -resize 1x1 -colorspace RGB txt:- 2>/dev/null | grep -oE "#[0-9A-Fa-f]{6}" | head -n 1)
-
-# Color de respaldo si la extracción falla
 [ -z "$ACCENT_COLOR" ] && ACCENT_COLOR="#cba6f7"
 
-echo "Color generado para el ring: $ACCENT_COLOR"
+# 4. Generar paleta con Pywal
+wal -i "$WALLPAPER" -n -q -s -t
 
-# 3. Escribir el nuevo color en colors.kdl
+# 5. Forzar actualización en caliente a TODAS las terminales abiertas
+if [ -f "$HOME/.cache/wal/sequences" ]; then
+    for tty in /dev/pts/[0-9]*; do
+        if [ -w "$tty" ]; then
+            cat "$HOME/.cache/wal/sequences" > "$tty" 2>/dev/null &
+        fi
+    done
+fi
+
+# 6. Actualizar tema dinámico de Nano
+mkdir -p "$HOME/.config/nano"
+cat <<EOF > "$HOME/.config/nano/colors.nanorc"
+set titlecolor black,$ACCENT_COLOR
+set statuscolor black,$ACCENT_COLOR
+set numbercolor $ACCENT_COLOR
+set keycolor $ACCENT_COLOR
+set functioncolor white
+EOF
+
+# 7. Actualizar borde/anillo de Niri
 cat <<EOF > "$HOME/dotfiles/niri/.config/niri/colors.kdl"
 layout {
     focus-ring {
@@ -44,5 +60,4 @@ layout {
 }
 EOF
 
-# 4. Forzar la recarga automática en Niri
 touch "$HOME/dotfiles/niri/.config/niri/config.kdl"
