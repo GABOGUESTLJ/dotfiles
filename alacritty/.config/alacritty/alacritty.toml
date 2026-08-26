@@ -3,11 +3,11 @@ import = [
     "~/.config/alacritty/dank-theme.toml"
 ]
 
-[window]
-opacity = 0.95
-padding = { x = 10, y = 10 }
-decorations = "none"
-
 [colors.primary]
 background = "#11111b"
 foreground = "#cdd6f4"
+
+[window]
+opacity = 0.80
+padding = { x = 12, y = 12 }
+decorations = "none"
