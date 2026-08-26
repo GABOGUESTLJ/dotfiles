@@ -1,7 +1,7 @@
 layout {
     focus-ring {
         width 2
-        active-color "#D4A510"
+        active-color "#4C1923"
         inactive-color "#1e1e2e"
     }
 }

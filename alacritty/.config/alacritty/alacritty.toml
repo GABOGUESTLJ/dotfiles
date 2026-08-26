@@ -8,6 +8,6 @@ background = "#11111b"
 foreground = "#cdd6f4"
 
 [window]
-opacity = 0.80
+opacity = 0.90
 padding = { x = 12, y = 12 }
 decorations = "none"
