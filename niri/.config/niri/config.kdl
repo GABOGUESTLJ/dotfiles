@@ -102,7 +102,7 @@ output "eDP-1" {
 }
 
 output "HDMI-A-2" {
-    mode "1280x720@60"
+    //mode "1280x720@60"
     scale 1.0
     position x=1280 y=0
 }
@@ -335,11 +335,26 @@ screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
 // The wiki explains how to configure individual animations:
 // https://niri-wm.github.io/niri/Configuration:-Animations
 animations {
-    // Uncomment to turn off all animations.
-    // off
-
-    // Slow down all animations by this factor. Values below 1 speed them up instead.
-    // slowdown 3.0
+    workspace-switch {
+        spring damping-ratio=1.0 stiffness=400 epsilon=0.0001
+    }
+    window-open {
+        duration-ms 250
+        curve "ease-out-expo"
+    }
+    window-close {
+        duration-ms 250
+        curve "ease-out-quad"
+    }
+    horizontal-view-movement {
+        spring damping-ratio=1.0 stiffness=400 epsilon=0.0001
+    }
+    window-movement {
+        spring damping-ratio=1.0 stiffness=400 epsilon=0.0001
+    }
+    window-resize {
+        spring damping-ratio=1.0 stiffness=400 epsilon=0.0001
+    }
 }
 
 // Window rules let you adjust behavior for individual windows.
@@ -354,6 +369,7 @@ window-rule {
     // You can get away with just app-id="wezterm" if you want.
     match app-id=r#"^org\.wezfurlong\.wezterm$"#
     default-column-width {}
+
 }
 
 // Open the Firefox picture-in-picture player as floating by default.
@@ -365,6 +381,12 @@ window-rule {
     open-floating true
     geometry-corner-radius 12
     clip-to-geometry true
+}
+
+// Alacritty: semi-transparent terminal.
+window-rule {
+    match app-id="Alacritty"
+    opacity 0.90
 }
 
 // Example: block out two password managers from screen capture.

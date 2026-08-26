@@ -21,14 +21,14 @@ echo "Aplicando: $WALLPAPER"
 
 # 2. Cambiar fondo en Noctalia
 noctalia msg wallpaper-set "$WALLPAPER"
-noctalia msg color-scheme-set wallpaper
+noctalia msg color-scheme-set dark
 
 # 3. Extraer color de acento
 ACCENT_COLOR=$(magick "$WALLPAPER" -resize 1x1 -colorspace RGB txt:- 2>/dev/null | grep -oE "#[0-9A-Fa-f]{6}" | head -n 1)
 [ -z "$ACCENT_COLOR" ] && ACCENT_COLOR="#cba6f7"
 
 # 4. Generar paleta con Pywal
-wal -i "$WALLPAPER" -n -q -s -t
+wal -i "$WALLPAPER" --backend colorz -n -q -s -t -b "#11111b"
 
 # 5. Forzar actualización en caliente a TODAS las terminales abiertas
 if [ -f "$HOME/.cache/wal/sequences" ]; then

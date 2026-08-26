@@ -1,5 +1,5 @@
-set titlecolor black,#4C1923
-set statuscolor black,#4C1923
-set numbercolor #4C1923
-set keycolor #4C1923
+set titlecolor black,#191434
+set statuscolor black,#191434
+set numbercolor #191434
+set keycolor #191434
 set functioncolor white
