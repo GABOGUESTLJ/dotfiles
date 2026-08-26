@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+
+WALLPAPERS_DIR="$HOME/Pictures/Wallpapers"
+INPUT="$1"
+
+# 1. Modo aleatorio
+if [ "$INPUT" = "random" ]; then
+    WALLPAPER=$(find "$WALLPAPERS_DIR" -type f \( -iname "*.jpg" -o -iname "*.png" -o -iname "*.jpeg" -o -iname "*.webp" \) | shuf -n 1)
+
+# 2. Archivo específico en la carpeta Wallpapers
+elif [ -f "$WALLPAPERS_DIR/$INPUT" ]; then
+    WALLPAPER="$WALLPAPERS_DIR/$INPUT"
+
+# 3. Ruta directa
+elif [ -f "$INPUT" ]; then
+    WALLPAPER="$(realpath "$INPUT")"
+else
+    echo "Error: No se encontró la imagen '$INPUT'"
+    exit 1
+fi
+
+echo "Aplicando: $WALLPAPER"
+
+# 1. Actualizar Noctalia
+noctalia msg wallpaper-set "$WALLPAPER"
+noctalia msg color-scheme-set wallpaper
+
+# 2. Extraer el color dominante sin prompts interactivos
+ACCENT_COLOR=$(magick "$WALLPAPER" -resize 1x1 -colorspace RGB txt:- 2>/dev/null | grep -oE "#[0-9A-Fa-f]{6}" | head -n 1)
+
+# Color de respaldo si la extracción falla
+[ -z "$ACCENT_COLOR" ] && ACCENT_COLOR="#cba6f7"
+
+echo "Color generado para el ring: $ACCENT_COLOR"
+
+# 3. Escribir el nuevo color en colors.kdl
+cat <<EOF > "$HOME/dotfiles/niri/.config/niri/colors.kdl"
+layout {
+    focus-ring {
+        width 2
+        active-color "$ACCENT_COLOR"
+        inactive-color "#1e1e2e"
+    }
+}
+EOF
+
+# 4. Forzar la recarga automática en Niri
+touch "$HOME/dotfiles/niri/.config/niri/config.kdl"
