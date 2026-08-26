@@ -9,12 +9,10 @@ window {
     location: south;
     anchor: south;
     y-offset: -30px;
-    width: 82%;
-    height: 190px;
-    background-color: #11111be6;
-    border-radius: 20px;
-    border: 2px;
-    border-color: #31324480;
+    width: 55%;
+    height: 230px;
+    background-color: transparent;
+    border: none;
     padding: 16px;
 }
 
@@ -25,36 +23,40 @@ mainbox {
 
 listview {
     background-color: transparent;
-    columns: 5;
+    columns: 3;
     lines: 1;
     flow: horizontal;
     fixed-columns: true;
     fixed-height: true;
     cycle: true;
-    spacing: 16px;
+    spacing: 32px;
+    cursor: default;
 }
 
 element {
-    background-color: #18182580;
-    border-radius: 14px;
-    border: 2px;
-    border-color: transparent;
+    background-color: transparent;
+    border: none;
     orientation: vertical;
     padding: 8px;
     cursor: pointer;
 }
 
 element selected {
-    background-color: #cba6f733;
+    background-color: transparent;
     border: 2px;
     border-color: #cba6f7;
+    border-radius: 14px;
 }
 
 element-icon {
-    size: 130px;
+    size: 140px;
     horizontal-align: 0.5;
     vertical-align: 0.5;
     background-color: transparent;
+}
+
+element selected element-icon {
+    size: 170px;
 }
 
 element-text {
