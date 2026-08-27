@@ -11,3 +11,6 @@ foreground = "#cdd6f4"
 opacity = 0.90
 padding = { x = 12, y = 12 }
 decorations = "none"
+
+[terminal.shell]
+program = "/usr/bin/fish"
