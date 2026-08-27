@@ -9,8 +9,9 @@ include "colors.kdl"
 //debug
 debug{
     disable-direct-scanout
-	render-drm-device "/dev/dri/renderD129"
+   	render-drm-device "/dev/dri/renderD129"
 }
+/*
 // enviroment nvidia
 environment {
     LIBVA_DRIVER_NAME "nvidia"
@@ -20,7 +21,7 @@ environment {
     QT_QPA_PLATFORM "wayland"
     GDK_BACKEND "wayland"
 }
-
+*/
 //aplicaciones segundo plano
 spawn-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
 spawn-at-startup "easyeffects" "--gapplication-service"
@@ -103,9 +104,10 @@ output "eDP-1" {
 }
 
 output "HDMI-A-2" {
-    //mode "1280x720@60"
+    mode "1280x720@60"
     scale 1.0
     position x=1280 y=0
+
 }
 
 
