@@ -34,6 +34,7 @@ xwayland-satellite
 // Find the full list of options on the wiki:
 // https://niri-wm.github.io/niri/Configuration:-Input
 input {
+    focus-follows-mouse max-scroll-amount="0%"
     keyboard {
         xkb {
             // You can set rules, model, layout, variant and options.
@@ -75,6 +76,9 @@ input {
         // accel-speed 0.2
         // accel-profile "flat"
         // scroll-method "no-scroll"
+        accel-profile "flat"
+        accel-speed 0.0
+        middle-emulation
     }
 
     trackpoint {

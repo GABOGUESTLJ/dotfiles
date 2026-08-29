@@ -15,3 +15,4 @@ export PATH="$HOME/.local/bin:$PATH"
 # Prompt moderno sincronizado con la paleta activa
 PS1='\[\033[01;35m\]\u\[\033[01;34m\]@\h \[\033[01;32m\]\w \[\033[01;36m\]λ \[\033[00m\]'
 
+. "$HOME/.cargo/env"
