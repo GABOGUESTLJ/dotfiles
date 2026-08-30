@@ -40,15 +40,15 @@ function fish_prompt
     
     # Separador/Host (\h en azul - cambia por " 󰐅 " en rojo si prefieres la pokébola)
     set_color blue --bold
-    echo -n "@"(prompt_hostname)" "
+    echo -n " "(prompt_hostname)" "
     
     # Directorio actual (\w en verde)
     set_color green
-    echo -n (prompt_pwd)
+    echo -n "󰣇 "(prompt_pwd)
     
     # Indicador de shell (λ en cian)
     set_color cyan --bold
-    echo -n " λ "
+    echo -n "   "
     
     # Restaurar color normal para el texto que escribas
     set_color normal
